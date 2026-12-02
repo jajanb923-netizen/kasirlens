@@ -118,6 +118,27 @@ def list_ledger(conn, date: str | None = None):
     return [dict(r) for r in rows]
 
 
+def insert_items(conn, job_id: str, items) -> None:
+    """Simpan baris item hasil ekstraksi+klasifikasi (nominal string Decimal)."""
+    from .money import line_total
+
+    for item in items:
+        conn.execute(
+            "INSERT INTO items (job_id, name, qty, unit_price, subtotal,"
+            " category, confidence) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (job_id, item.name, str(item.qty), str(item.unit_price),
+             str(line_total(item.qty, item.unit_price)),
+             item.category.value, float(item.confidence)),
+        )
+
+
+def list_items(conn, job_id: str):
+    rows = conn.execute(
+        "SELECT * FROM items WHERE job_id = ? ORDER BY id", (job_id,)
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
 def list_open_flags(conn):
     rows = conn.execute(
         "SELECT * FROM flags WHERE status = 'open' ORDER BY id"

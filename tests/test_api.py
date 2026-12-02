@@ -18,6 +18,8 @@ def _fresh_db(monkeypatch, tmp_path):
     """Tiap tes pakai DB file sementara yang bersih."""
     db_file = str(tmp_path / "test.db")
     monkeypatch.setenv("KASIRLENS_DB", db_file)
+    # Matikan LLM: intake menjalankan pipeline fallback (tanpa jaringan).
+    monkeypatch.setenv("KASIRLENS_DISABLE_LLM", "1")
     db.init_db(db_file)
     yield
 
@@ -34,7 +36,7 @@ def test_root():
     assert r.json()["service"] == "kasirlens"
 
 
-def test_intake_membuat_job():
+def test_intake_membuat_job_dan_menjalankan_pipeline():
     r = client.post("/api/intake", json={
         "text": "WARUNG BERKAH\nBeras 5kg 1x 55000\nMinyak 1L 2x 38000\nTOTAL 131000",
         "source": "text",
@@ -42,7 +44,13 @@ def test_intake_membuat_job():
     assert r.status_code == 202
     body = r.json()
     assert body["job_id"]
-    assert body["status"] == "queued"
+    # Pipeline Hari 2 jalan sinkron: ekstrak+klasifikasi selesai (fallback
+    # aturan di tes), menunggu Auditor Hari 3.
+    assert body["status"] == "classifying"
+    assert "extractor" in body["audit_trail"]
+    assert "classifier" in body["audit_trail"]
+    assert body["audit_trail"]["extractor"]["source"] == "fallback"
+    assert body["audit_trail"]["reconcile"]["match"] is True
 
 
 def test_intake_teks_kosong_ditolak():
@@ -54,7 +62,7 @@ def test_get_job_dan_404():
     created = client.post("/api/intake", json={"text": "struk contoh", "source": "text"}).json()
     r = client.get(f"/api/jobs/{created['job_id']}")
     assert r.status_code == 200
-    assert r.json()["status"] == "queued"
+    assert r.json()["status"] == "classifying"
     assert client.get("/api/jobs/tidakada").status_code == 404
 
 

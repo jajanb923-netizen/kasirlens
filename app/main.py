@@ -22,6 +22,7 @@ from fastapi.responses import JSONResponse
 from . import db
 from .models import IntakeRequest, JobOut, LedgerEntryOut, ReviewItemOut
 from .money import add
+from .pipeline import process_job
 
 app = FastAPI(
     title="KasirLens",
@@ -46,13 +47,27 @@ def health():
 
 @app.post("/api/intake", response_model=JobOut, status_code=202)
 def intake(req: IntakeRequest):
-    """Terima teks struk/chat, buat job. Pipeline agen jalan Hari 2–3."""
+    """Terima teks struk/chat, jalankan pipeline Hari 2 (extract+classify).
+
+    Pipeline berjalan sinkron (LLM + fallback aturan cepat); status akhir
+    "classifying" = ekstrak+klasifikasi selesai, menunggu Auditor (Hari 3).
+    Jejak audit per agen ada di audit_trail.
+    """
     job_id = uuid.uuid4().hex[:12]
     with db.connect() as conn:
         db.create_job(conn, job_id, req.source, req.text)
-    return JobOut(job_id=job_id, status="queued", source=req.source,
-                  audit_trail={"intake": {"source": req.source,
-                                          "chars": len(req.text)}})
+    try:
+        summary = process_job(job_id)
+    except Exception as exc:  # pipeline tidak boleh menggagalkan intake
+        with db.connect() as conn:
+            db.set_job_status(conn, job_id, "failed", error=str(exc))
+            job = db.get_job(conn, job_id)
+        return JobOut(job_id=job_id, status="failed", source=req.source,
+                      audit_trail=job["audit_trail"], error=str(exc))
+    with db.connect() as conn:
+        job = db.get_job(conn, job_id)
+    return JobOut(job_id=job_id, status=summary["status"], source=req.source,
+                  audit_trail=job["audit_trail"])
 
 
 @app.post("/api/intake/photo", status_code=501)
