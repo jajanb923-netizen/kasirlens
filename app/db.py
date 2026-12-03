@@ -73,6 +73,12 @@ def connect(path: str | None = None):
 def init_db(path: str | None = None) -> None:
     with connect(path) as conn:
         conn.executescript(SCHEMA)
+        # Migrasi ringan: kolom resolusi di flags (Hari 3). Abaikan bila
+        # sudah ada (DB lama dari Hari 1–2).
+        try:
+            conn.execute("ALTER TABLE flags ADD COLUMN resolution TEXT")
+        except Exception:
+            pass
 
 
 def create_job(conn, job_id: str, source: str, input_text: str) -> None:
@@ -144,3 +150,68 @@ def list_open_flags(conn):
         "SELECT * FROM flags WHERE status = 'open' ORDER BY id"
     ).fetchall()
     return [dict(r) for r in rows]
+
+
+def insert_flag(conn, job_id: str, kind: str, detail: str) -> int:
+    """Catat satu flag auditor -> antrean review. Kembalikan flag id."""
+    cur = conn.execute(
+        "INSERT INTO flags (job_id, kind, detail) VALUES (?, ?, ?)",
+        (job_id, kind, detail),
+    )
+    return cur.lastrowid
+
+
+def get_flag(conn, flag_id: int):
+    row = conn.execute("SELECT * FROM flags WHERE id = ?", (flag_id,)).fetchone()
+    return dict(row) if row is not None else None
+
+
+def list_flags_for_job(conn, job_id: str):
+    rows = conn.execute(
+        "SELECT * FROM flags WHERE job_id = ? ORDER BY id", (job_id,)
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def resolve_flag(conn, flag_id: int, resolution: str) -> None:
+    """Tutup flag (status 'resolved') + catat keputusan manusia."""
+    conn.execute(
+        "UPDATE flags SET status = 'resolved', resolution = ? WHERE id = ?",
+        (resolution, flag_id),
+    )
+
+
+def insert_ledger_entry(conn, job_id: str, date: str, kind: str,
+                        category: str, account: str, description: str,
+                        amount) -> int:
+    """Tulis satu entri ledger. Nominal SELALU Decimal 2 desimal (string).
+
+    Pemanggil wajib menghitung amount dari subtotal kode, bukan dari LLM.
+    """
+    from .money import to_decimal
+
+    cur = conn.execute(
+        "INSERT INTO ledger_entries (job_id, date, kind, category, account,"
+        " description, amount) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (job_id, date, kind, category, account, description,
+         str(to_decimal(amount))),
+    )
+    return cur.lastrowid
+
+
+def list_ledger_for_job(conn, job_id: str):
+    rows = conn.execute(
+        "SELECT * FROM ledger_entries WHERE job_id = ? ORDER BY id",
+        (job_id,),
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def delete_ledger_entries_for_job(conn, job_id: str) -> None:
+    conn.execute("DELETE FROM ledger_entries WHERE job_id = ?", (job_id,))
+
+
+def replace_items(conn, job_id: str, items) -> None:
+    """Ganti seluruh baris item job (dipakai resolusi 'koreksi' + item baru)."""
+    conn.execute("DELETE FROM items WHERE job_id = ?", (job_id,))
+    insert_items(conn, job_id, items)

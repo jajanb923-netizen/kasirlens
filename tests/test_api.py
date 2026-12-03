@@ -44,13 +44,19 @@ def test_intake_membuat_job_dan_menjalankan_pipeline():
     assert r.status_code == 202
     body = r.json()
     assert body["job_id"]
-    # Pipeline Hari 2 jalan sinkron: ekstrak+klasifikasi selesai (fallback
-    # aturan di tes), menunggu Auditor Hari 3.
-    assert body["status"] == "classifying"
+    # Pipeline Hari 3 jalan sinkron: ekstrak+klasifikasi+audit selesai
+    # (fallback aturan di tes); lolos audit -> status done, masuk ledger.
+    assert body["status"] == "done"
     assert "extractor" in body["audit_trail"]
     assert "classifier" in body["audit_trail"]
+    assert "auditor" in body["audit_trail"]
     assert body["audit_trail"]["extractor"]["source"] == "fallback"
     assert body["audit_trail"]["reconcile"]["match"] is True
+    assert body["audit_trail"]["auditor"]["verdict"] == "ok"
+    ledger = client.get("/api/ledger").json()
+    assert len(ledger["entries"]) == 2
+    assert ledger["total_pengeluaran"] == "131000.00"
+    assert ledger["total_pemasukan"] == "0.00"
 
 
 def test_intake_teks_kosong_ditolak():
@@ -62,7 +68,9 @@ def test_get_job_dan_404():
     created = client.post("/api/intake", json={"text": "struk contoh", "source": "text"}).json()
     r = client.get(f"/api/jobs/{created['job_id']}")
     assert r.status_code == 200
-    assert r.json()["status"] == "classifying"
+    # "struk contoh" tanpa item terbaca -> confidence 0 -> veto auditor.
+    assert r.json()["status"] == "review"
+    assert r.json()["audit_trail"]["auditor"]["verdict"] == "veto"
     assert client.get("/api/jobs/tidakada").status_code == 404
 
 

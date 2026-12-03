@@ -20,9 +20,10 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
 
 from . import db
-from .models import IntakeRequest, JobOut, LedgerEntryOut, ReviewItemOut
+from .models import (IntakeRequest, JobOut, LedgerEntryOut, ReviewItemOut,
+                     ReviewResolveOut, ReviewResolveRequest)
 from .money import add
-from .pipeline import process_job
+from .pipeline import process_job, resolve_review
 
 app = FastAPI(
     title="KasirLens",
@@ -47,11 +48,10 @@ def health():
 
 @app.post("/api/intake", response_model=JobOut, status_code=202)
 def intake(req: IntakeRequest):
-    """Terima teks struk/chat, jalankan pipeline Hari 2 (extract+classify).
-
-    Pipeline berjalan sinkron (LLM + fallback aturan cepat); status akhir
-    "classifying" = ekstrak+klasifikasi selesai, menunggu Auditor (Hari 3).
-    Jejak audit per agen ada di audit_trail.
+    """Terima teks struk/chat, jalankan pipeline Hari 3 (extract+classify
+    +audit). Status akhir "done" (lolos audit, masuk ledger) atau "review"
+    (veto auditor, menunggu keputusan manusia). Jejak audit per agen ada
+    di audit_trail.
     """
     job_id = uuid.uuid4().hex[:12]
     with db.connect() as conn:
@@ -110,12 +110,48 @@ def get_ledger(date: str | None = None):
 
 @app.get("/api/review")
 def get_review():
-    """Antrean transaksi yang butuh keputusan manusia (veto auditor)."""
+    """Antrean transaksi yang butuh keputusan manusia (veto auditor).
+
+    Tiap flag disertai total hitung-ulang kode vs total tertera dari jejak
+    audit job-nya, supaya reviewer bisa memutuskan tanpa membuka job.
+    """
     with db.connect() as conn:
         flags = db.list_open_flags(conn)
-    return {"open": [ReviewItemOut(flag_id=f["id"], job_id=f["job_id"],
-                                   kind=f["kind"], detail=f["detail"],
-                                   status=f["status"]).model_dump() for f in flags]}
+        out = []
+        for f in flags:
+            job = db.get_job(conn, f["job_id"])
+            rec = (job or {}).get("audit_trail", {}).get("reconcile", {})
+            out.append(ReviewItemOut(
+                flag_id=f["id"], job_id=f["job_id"], kind=f["kind"],
+                detail=f["detail"], status=f["status"],
+                computed_total=rec.get("computed_total"),
+                stated_total=rec.get("stated_total")).model_dump())
+    return {"open": out}
+
+
+@app.post("/api/review/{flag_id}/resolve", response_model=ReviewResolveOut)
+def resolve_review_endpoint(flag_id: int, req: ReviewResolveRequest):
+    """Selesaikan satu flag review: setuju (pakai total hitung-ulang kode)
+    atau koreksi (item pengganti / total akhir) -> ledger diperbarui +
+    keputusan dicatat di jejak audit job."""
+    try:
+        result = resolve_review(
+            flag_id, decision=req.decision,
+            corrected_total=req.corrected_total, items=req.items,
+            note=req.note)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        msg = str(exc)
+        if "sudah" in msg and "tidak bisa" in msg:
+            raise HTTPException(status_code=409, detail=msg) from exc
+        raise HTTPException(status_code=422, detail=msg) from exc
+    return ReviewResolveOut(
+        flag_id=result["flag_id"], job_id=result["job_id"],
+        decision=result["decision"], status=result["status"],
+        ledger_entries=[LedgerEntryOut(**e)
+                        for e in result["ledger_entries"]],
+        resolution=result["resolution"])
 
 
 @app.get("/")

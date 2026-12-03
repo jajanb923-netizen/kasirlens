@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 from enum import Enum
-from typing import List, Optional
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -108,3 +108,38 @@ class ReviewItemOut(BaseModel):
     kind: str
     detail: str
     status: str
+    computed_total: Optional[str] = None  # jumlah item (Decimal kode)
+    stated_total: Optional[str] = None    # total tertera di struk
+
+
+class ReviewResolveRequest(BaseModel):
+    """Body POST /api/review/{id}/resolve — keputusan manusia atas veto.
+
+    decision "setuju"   : auditor benar, total hitung-ulang kode dipakai —
+                          ledger ditulis dari item yang tersimpan.
+    decision "koreksi"  : manusia mengoreksi; wajib sertakan SATU dari:
+                          - items: daftar item pengganti (divalidasi Item,
+                            subtotal dihitung ulang kode), atau
+                          - corrected_total: total akhir yang benar (satu
+                            entri ledger agregat sebesar nilai itu).
+    note (opsional): alasan keputusan, dicatat di jejak audit.
+    """
+
+    decision: Literal["setuju", "koreksi"]
+    corrected_total: Optional[Decimal] = None
+    items: Optional[List[Item]] = None
+    note: Optional[str] = None
+
+    @field_validator("corrected_total", mode="before")
+    @classmethod
+    def _total_to_decimal(cls, value):
+        return None if value is None else to_decimal(value)
+
+
+class ReviewResolveOut(BaseModel):
+    flag_id: int
+    job_id: str
+    decision: str
+    status: str  # status job setelah resolusi ("done")
+    ledger_entries: List[LedgerEntryOut] = Field(default_factory=list)
+    resolution: str
