@@ -1,0 +1,2343 @@
+{
+  "generated_at": "2026-12-04T02:18:44.484270+00:00",
+  "label": "SINTETIS — hasil pipeline tersimpan (dijalankan 4 Des 2026, Groq live bila tersedia; bila tidak, parser fallback). Bukan transaksi nyata.",
+  "api_base_url_planned": "https://kunyuk95-kasirlens.hf.space",
+  "groq_live": true,
+  "groq_total_tokens": 27671,
+  "jobs": [
+    {
+      "file": "struk_warung_01.txt",
+      "label": "Struk 01 — Warung Berkah Jaya (2 Des)",
+      "source": "text",
+      "text": "WARUNG BERKAH JAYA\nJl. Raya Serpong No. 12\n02/12/2026 09:15\nBeras 5kg 1x 55000\nMinyak Goreng 1L 2x 38000\nGula Pasir 1kg 1x 17500\nKopi Kapal Api 1x 12500\nIndomie Goreng 5x 3500\nTOTAL 178500\nTUNAI 200000\nKEMBALI 21500\nTerima kasih",
+      "job_id": "demo4-struk_warung_01",
+      "status": "done",
+      "store_name": "WARUNG BERKAH JAYA",
+      "date": "2026-12-02",
+      "cash_account": "tunai",
+      "items": [
+        {
+          "name": "Beras 5kg",
+          "qty": "1.00",
+          "unit_price": "55000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "55000.00"
+        },
+        {
+          "name": "Minyak Goreng 1L",
+          "qty": "2.00",
+          "unit_price": "38000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "76000.00"
+        },
+        {
+          "name": "Gula Pasir 1kg",
+          "qty": "1.00",
+          "unit_price": "17500.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "17500.00"
+        },
+        {
+          "name": "Kopi Kapal Api",
+          "qty": "1.00",
+          "unit_price": "12500.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "12500.00"
+        },
+        {
+          "name": "Indomie Goreng",
+          "qty": "5.00",
+          "unit_price": "3500.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "17500.00"
+        }
+      ],
+      "computed_total": "178500.00",
+      "stated_total": "178500.00",
+      "reconciles": true,
+      "extraction_source": "llm",
+      "classification_source": "llm",
+      "audit_verdict": "ok",
+      "audit_source": "llm",
+      "flags": [],
+      "ledger_entries": [
+        {
+          "id": 1,
+          "job_id": "demo4-struk_warung_01",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Beras 5kg",
+          "amount": "55000.00"
+        },
+        {
+          "id": 2,
+          "job_id": "demo4-struk_warung_01",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Minyak Goreng 1L",
+          "amount": "76000.00"
+        },
+        {
+          "id": 3,
+          "job_id": "demo4-struk_warung_01",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Gula Pasir 1kg",
+          "amount": "17500.00"
+        },
+        {
+          "id": 4,
+          "job_id": "demo4-struk_warung_01",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Kopi Kapal Api",
+          "amount": "12500.00"
+        },
+        {
+          "id": 5,
+          "job_id": "demo4-struk_warung_01",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Indomie Goreng",
+          "amount": "17500.00"
+        }
+      ],
+      "ledger_total": "178500.00",
+      "audit_trail": {
+        "extractor": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.175271014,
+            "prompt_tokens": 669,
+            "prompt_time": 0.035144404,
+            "completion_tokens": 639,
+            "completion_time": 0.663951846,
+            "total_tokens": 1308,
+            "total_time": 0.69909625,
+            "completion_tokens_details": {
+              "reasoning_tokens": 463
+            }
+          },
+          "error": null,
+          "dropped_items": 0,
+          "parser_info": null
+        },
+        "classifier": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.113215135,
+            "prompt_tokens": 493,
+            "prompt_time": 0.02536749,
+            "completion_tokens": 141,
+            "completion_time": 0.178274458,
+            "total_tokens": 634,
+            "total_time": 0.203641948,
+            "completion_tokens_details": {
+              "reasoning_tokens": 87
+            }
+          },
+          "error": null,
+          "rule_fallback_count": 0
+        },
+        "reconcile": {
+          "computed_total": "178500.00",
+          "stated_total": "178500.00",
+          "match": true,
+          "cash_account": "tunai",
+          "store_name": "WARUNG BERKAH JAYA",
+          "date": "2026-12-02"
+        },
+        "auditor": {
+          "verdict": "ok",
+          "alasan": "semua item wajar",
+          "flags": [],
+          "source": "llm",
+          "model": "openai/gpt-oss-120b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.076726366,
+            "prompt_tokens": 628,
+            "prompt_time": 0.029062696,
+            "completion_tokens": 268,
+            "completion_time": 0.559581669,
+            "total_tokens": 896,
+            "total_time": 0.588644365,
+            "completion_tokens_details": {
+              "reasoning_tokens": 241
+            }
+          },
+          "error": null,
+          "computed_total": "178500.00",
+          "stated_total": "178500.00",
+          "reconciles": true
+        }
+      }
+    },
+    {
+      "file": "struk_warung_02.txt",
+      "label": "Struk 02 — Toko Sinar Pagi (2 Des)",
+      "source": "text",
+      "text": "TOKO KELONTONG SINAR PAGI\nNo. 45 - 2 Des 2026\nRokok Surya 16 Rp 28.000\nTeh Botol Sosro Rp 5.000\nKantong Plastik 1 pack Rp 8.000\nGas LPG 3kg Rp 19.000\nTOTAL Rp 60.000",
+      "job_id": "demo4-struk_warung_02",
+      "status": "done",
+      "store_name": "TOKO KELONTONG SINAR PAGI",
+      "date": "2026-12-02",
+      "cash_account": "tunai",
+      "items": [
+        {
+          "name": "Rokok Surya 16",
+          "qty": "1.00",
+          "unit_price": "28000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "28000.00"
+        },
+        {
+          "name": "Teh Botol Sosro",
+          "qty": "1.00",
+          "unit_price": "5000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "5000.00"
+        },
+        {
+          "name": "Kantong Plastik 1 pack",
+          "qty": "1.00",
+          "unit_price": "8000.00",
+          "category": "operasional",
+          "confidence": 0.95,
+          "subtotal": "8000.00"
+        },
+        {
+          "name": "Gas LPG 3kg",
+          "qty": "1.00",
+          "unit_price": "19000.00",
+          "category": "operasional",
+          "confidence": 0.95,
+          "subtotal": "19000.00"
+        }
+      ],
+      "computed_total": "60000.00",
+      "stated_total": "60000.00",
+      "reconciles": true,
+      "extraction_source": "llm",
+      "classification_source": "llm",
+      "audit_verdict": "ok",
+      "audit_source": "llm",
+      "flags": [],
+      "ledger_entries": [
+        {
+          "id": 6,
+          "job_id": "demo4-struk_warung_02",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Rokok Surya 16",
+          "amount": "28000.00"
+        },
+        {
+          "id": 7,
+          "job_id": "demo4-struk_warung_02",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Teh Botol Sosro",
+          "amount": "5000.00"
+        },
+        {
+          "id": 8,
+          "job_id": "demo4-struk_warung_02",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "operasional",
+          "account": "tunai",
+          "description": "Kantong Plastik 1 pack",
+          "amount": "8000.00"
+        },
+        {
+          "id": 9,
+          "job_id": "demo4-struk_warung_02",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "operasional",
+          "account": "tunai",
+          "description": "Gas LPG 3kg",
+          "amount": "19000.00"
+        }
+      ],
+      "ledger_total": "60000.00",
+      "audit_trail": {
+        "extractor": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.030253932,
+            "prompt_tokens": 632,
+            "prompt_time": 0.038809064,
+            "completion_tokens": 425,
+            "completion_time": 0.532189056,
+            "total_tokens": 1057,
+            "total_time": 0.57099812,
+            "completion_tokens_details": {
+              "reasoning_tokens": 268
+            }
+          },
+          "error": null,
+          "dropped_items": 0,
+          "parser_info": null
+        },
+        "classifier": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.113830275,
+            "prompt_tokens": 448,
+            "prompt_time": 0.03071424,
+            "completion_tokens": 122,
+            "completion_time": 0.130563202,
+            "total_tokens": 570,
+            "total_time": 0.161277442,
+            "completion_tokens_details": {
+              "reasoning_tokens": 74
+            }
+          },
+          "error": null,
+          "rule_fallback_count": 0
+        },
+        "reconcile": {
+          "computed_total": "60000.00",
+          "stated_total": "60000.00",
+          "match": true,
+          "cash_account": "tunai",
+          "store_name": "TOKO KELONTONG SINAR PAGI",
+          "date": "2026-12-02"
+        },
+        "auditor": {
+          "verdict": "ok",
+          "alasan": "semua item wajar",
+          "flags": [],
+          "source": "llm",
+          "model": "openai/gpt-oss-120b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.223298565,
+            "prompt_tokens": 603,
+            "prompt_time": 0.028182113,
+            "completion_tokens": 351,
+            "completion_time": 0.725951144,
+            "total_tokens": 954,
+            "total_time": 0.754133257,
+            "completion_tokens_details": {
+              "reasoning_tokens": 324
+            }
+          },
+          "error": null,
+          "computed_total": "60000.00",
+          "stated_total": "60000.00",
+          "reconciles": true
+        }
+      }
+    },
+    {
+      "file": "chat_orderan_03.txt",
+      "label": "Chat 03 — Orderan Bu Siti (2 Des)",
+      "source": "chat",
+      "text": "[09:02] Bu Siti: Pagi Bu, pesan beras 5 kg 1, minyak goreng 2, gula pasir 1 kg ya\n[09:05] Warung Berkah: Siap Bu. Beras 5kg 1x 55000, Minyak 2x 38000, Gula 1x 17500. Total 148500 ya Bu\n[09:06] Bu Siti: Oke, nanti saya transfer",
+      "job_id": "demo4-chat_orderan_03",
+      "status": "done",
+      "store_name": "WARUNG BERKAH",
+      "date": null,
+      "cash_account": "transfer",
+      "items": [
+        {
+          "name": "Beras 5kg",
+          "qty": "1.00",
+          "unit_price": "55000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "55000.00"
+        },
+        {
+          "name": "Minyak",
+          "qty": "2.00",
+          "unit_price": "38000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "76000.00"
+        },
+        {
+          "name": "Gula",
+          "qty": "1.00",
+          "unit_price": "17500.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "17500.00"
+        }
+      ],
+      "computed_total": "148500.00",
+      "stated_total": "148500.00",
+      "reconciles": true,
+      "extraction_source": "llm",
+      "classification_source": "llm",
+      "audit_verdict": "ok",
+      "audit_source": "llm",
+      "flags": [],
+      "ledger_entries": [
+        {
+          "id": 10,
+          "job_id": "demo4-chat_orderan_03",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "transfer",
+          "description": "Beras 5kg",
+          "amount": "55000.00"
+        },
+        {
+          "id": 11,
+          "job_id": "demo4-chat_orderan_03",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "transfer",
+          "description": "Minyak",
+          "amount": "76000.00"
+        },
+        {
+          "id": 12,
+          "job_id": "demo4-chat_orderan_03",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "transfer",
+          "description": "Gula",
+          "amount": "17500.00"
+        }
+      ],
+      "ledger_total": "148500.00",
+      "audit_trail": {
+        "extractor": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.118181068,
+            "prompt_tokens": 655,
+            "prompt_time": 0.039804433,
+            "completion_tokens": 357,
+            "completion_time": 0.366838525,
+            "total_tokens": 1012,
+            "total_time": 0.406642958,
+            "completion_tokens_details": {
+              "reasoning_tokens": 246
+            }
+          },
+          "error": null,
+          "dropped_items": 0,
+          "parser_info": null
+        },
+        "classifier": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.114274459,
+            "prompt_tokens": 454,
+            "prompt_time": 0.029703786,
+            "completion_tokens": 89,
+            "completion_time": 0.093881638,
+            "total_tokens": 543,
+            "total_time": 0.123585424,
+            "completion_tokens_details": {
+              "reasoning_tokens": 51
+            }
+          },
+          "error": null,
+          "rule_fallback_count": 0
+        },
+        "reconcile": {
+          "computed_total": "148500.00",
+          "stated_total": "148500.00",
+          "match": true,
+          "cash_account": "transfer",
+          "store_name": "WARUNG BERKAH",
+          "date": null
+        },
+        "auditor": {
+          "verdict": "ok",
+          "alasan": "semua item wajar",
+          "flags": [],
+          "source": "llm",
+          "model": "openai/gpt-oss-120b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.115097452,
+            "prompt_tokens": 549,
+            "prompt_time": 0.025148056,
+            "completion_tokens": 153,
+            "completion_time": 0.323799238,
+            "total_tokens": 702,
+            "total_time": 0.348947294,
+            "completion_tokens_details": {
+              "reasoning_tokens": 126
+            }
+          },
+          "error": null,
+          "computed_total": "148500.00",
+          "stated_total": "148500.00",
+          "reconciles": true
+        }
+      }
+    },
+    {
+      "file": "struk_salah_total_04.txt",
+      "label": "Struk 04 — Total SENGAJA salah (3 Des)",
+      "source": "text",
+      "text": "WARUNG BERKAH JAYA\nJl. Raya Serpong No. 12\n03/12/2026 10:20\nBeras 5kg 1x 55000\nMinyak Goreng 1L 2x 38000\nGula Pasir 1kg 1x 17500\nTOTAL 99999\nTUNAI 100000\nTerima kasih",
+      "job_id": "demo4-struk_salah_total_04",
+      "status": "review",
+      "store_name": "WARUNG BERKAH JAYA",
+      "date": "2026-12-03",
+      "cash_account": "tunai",
+      "items": [
+        {
+          "name": "Beras 5kg",
+          "qty": "1.00",
+          "unit_price": "55000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "55000.00"
+        },
+        {
+          "name": "Minyak Goreng 1L",
+          "qty": "2.00",
+          "unit_price": "38000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "76000.00"
+        },
+        {
+          "name": "Gula Pasir 1kg",
+          "qty": "1.00",
+          "unit_price": "17500.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "17500.00"
+        }
+      ],
+      "computed_total": "148500.00",
+      "stated_total": "99999.00",
+      "reconciles": false,
+      "extraction_source": "llm",
+      "classification_source": "llm",
+      "audit_verdict": "veto",
+      "audit_source": "llm",
+      "flags": [
+        {
+          "flag_id": 1,
+          "kind": "total_tidak_cocok",
+          "detail": "Total tertera Rp 99.999 tidak sama dengan jumlah item Rp 148.500 (selisih Rp 48.501)",
+          "source": "rule"
+        }
+      ],
+      "ledger_entries": [],
+      "ledger_total": "0.00",
+      "audit_trail": {
+        "extractor": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.957468721,
+            "prompt_tokens": 638,
+            "prompt_time": 0.045048441,
+            "completion_tokens": 403,
+            "completion_time": 0.415057089,
+            "total_tokens": 1041,
+            "total_time": 0.46010553,
+            "completion_tokens_details": {
+              "reasoning_tokens": 274
+            }
+          },
+          "error": null,
+          "dropped_items": 0,
+          "parser_info": null
+        },
+        "classifier": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.083068639,
+            "prompt_tokens": 447,
+            "prompt_time": 0.014283347,
+            "completion_tokens": 104,
+            "completion_time": 0.108377548,
+            "total_tokens": 551,
+            "total_time": 0.122660895,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 66
+            }
+          },
+          "error": null,
+          "rule_fallback_count": 0
+        },
+        "reconcile": {
+          "computed_total": "148500.00",
+          "stated_total": "99999.00",
+          "match": false,
+          "cash_account": "tunai",
+          "store_name": "WARUNG BERKAH JAYA",
+          "date": "2026-12-03"
+        },
+        "auditor": {
+          "verdict": "veto",
+          "alasan": "semua item wajar",
+          "flags": [
+            {
+              "kind": "total_tidak_cocok",
+              "detail": "Total tertera Rp 99.999 tidak sama dengan jumlah item Rp 148.500 (selisih Rp 48.501)",
+              "source": "rule"
+            }
+          ],
+          "source": "llm",
+          "model": "openai/gpt-oss-120b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.223587754,
+            "prompt_tokens": 569,
+            "prompt_time": 0.023682825,
+            "completion_tokens": 191,
+            "completion_time": 0.399260244,
+            "total_tokens": 760,
+            "total_time": 0.422943069,
+            "completion_tokens_details": {
+              "reasoning_tokens": 164
+            }
+          },
+          "error": null,
+          "computed_total": "148500.00",
+          "stated_total": "99999.00",
+          "reconciles": false
+        }
+      }
+    },
+    {
+      "file": "struk_warung_05.txt",
+      "label": "Struk 05 — Toko Berkah Jaya (3 Des)",
+      "source": "text",
+      "text": "TOKO KELONTONG BERKAH JAYA\nJl. Merdeka No. 8\n03/12/2026 08:40\nTelur Ayam 1kg 2x 28000\nKecap Manis 1x 18000\nMie Instan 10x 3500\nSabun Mandi 2x 5500\nTeh Celup 1x 12000\nTOTAL 132000\nTUNAI 150000\nKEMBALI 18000\nTerima kasih",
+      "job_id": "demo4-struk_warung_05",
+      "status": "done",
+      "store_name": "TOKO KELONTONG BERKAH JAYA",
+      "date": "2026-12-03",
+      "cash_account": "tunai",
+      "items": [
+        {
+          "name": "Telur Ayam 1kg",
+          "qty": "2.00",
+          "unit_price": "28000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "56000.00"
+        },
+        {
+          "name": "Kecap Manis",
+          "qty": "1.00",
+          "unit_price": "18000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "18000.00"
+        },
+        {
+          "name": "Mie Instan",
+          "qty": "10.00",
+          "unit_price": "3500.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "35000.00"
+        },
+        {
+          "name": "Sabun Mandi",
+          "qty": "2.00",
+          "unit_price": "5500.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "11000.00"
+        },
+        {
+          "name": "Teh Celup",
+          "qty": "1.00",
+          "unit_price": "12000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "12000.00"
+        }
+      ],
+      "computed_total": "132000.00",
+      "stated_total": "132000.00",
+      "reconciles": true,
+      "extraction_source": "llm",
+      "classification_source": "llm",
+      "audit_verdict": "ok",
+      "audit_source": "llm",
+      "flags": [],
+      "ledger_entries": [
+        {
+          "id": 13,
+          "job_id": "demo4-struk_warung_05",
+          "date": "2026-12-03",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Telur Ayam 1kg",
+          "amount": "56000.00"
+        },
+        {
+          "id": 14,
+          "job_id": "demo4-struk_warung_05",
+          "date": "2026-12-03",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Kecap Manis",
+          "amount": "18000.00"
+        },
+        {
+          "id": 15,
+          "job_id": "demo4-struk_warung_05",
+          "date": "2026-12-03",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Mie Instan",
+          "amount": "35000.00"
+        },
+        {
+          "id": 16,
+          "job_id": "demo4-struk_warung_05",
+          "date": "2026-12-03",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Sabun Mandi",
+          "amount": "11000.00"
+        },
+        {
+          "id": 17,
+          "job_id": "demo4-struk_warung_05",
+          "date": "2026-12-03",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Teh Celup",
+          "amount": "12000.00"
+        }
+      ],
+      "ledger_total": "132000.00",
+      "audit_trail": {
+        "extractor": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.176353534,
+            "prompt_tokens": 669,
+            "prompt_time": 0.010582776,
+            "completion_tokens": 517,
+            "completion_time": 0.549513736,
+            "total_tokens": 1186,
+            "total_time": 0.560096512,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 341
+            }
+          },
+          "error": null,
+          "dropped_items": 0,
+          "parser_info": null
+        },
+        "classifier": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.075039411,
+            "prompt_tokens": 489,
+            "prompt_time": 0.014904523,
+            "completion_tokens": 239,
+            "completion_time": 0.249315537,
+            "total_tokens": 728,
+            "total_time": 0.26422006,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 185
+            }
+          },
+          "error": null,
+          "rule_fallback_count": 0
+        },
+        "reconcile": {
+          "computed_total": "132000.00",
+          "stated_total": "132000.00",
+          "match": true,
+          "cash_account": "tunai",
+          "store_name": "TOKO KELONTONG BERKAH JAYA",
+          "date": "2026-12-03"
+        },
+        "auditor": {
+          "verdict": "ok",
+          "alasan": "semua item wajar",
+          "flags": [],
+          "source": "llm",
+          "model": "openai/gpt-oss-120b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.177042268,
+            "prompt_tokens": 628,
+            "prompt_time": 0.027469031,
+            "completion_tokens": 280,
+            "completion_time": 0.584758483,
+            "total_tokens": 908,
+            "total_time": 0.612227514,
+            "completion_tokens_details": {
+              "reasoning_tokens": 253
+            }
+          },
+          "error": null,
+          "computed_total": "132000.00",
+          "stated_total": "132000.00",
+          "reconciles": true
+        }
+      }
+    },
+    {
+      "file": "struk_warung_06.txt",
+      "label": "Struk 06 — Warung Sembako Makmur (4 Des)",
+      "source": "text",
+      "text": "WARUNG SEMBAKO MAKMUR\nJl. Raya Bogor KM 12 — 4 Des 2026\nBeras 10kg Rp 110.000\nMinyak Goreng 2L Rp 76.000\nGula Pasir 2kg Rp 35.000\nKopi Sachet 1 renteng Rp 12.500\nTOTAL Rp 233.500\nQRIS\nTerima kasih sudah berbelanja",
+      "job_id": "demo4-struk_warung_06",
+      "status": "done",
+      "store_name": "WARUNG SEMBAKO MAKMUR",
+      "date": "2026-12-04",
+      "cash_account": "qris",
+      "items": [
+        {
+          "name": "Beras 10kg",
+          "qty": "1.00",
+          "unit_price": "110000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "110000.00"
+        },
+        {
+          "name": "Minyak Goreng 2L",
+          "qty": "1.00",
+          "unit_price": "76000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "76000.00"
+        },
+        {
+          "name": "Gula Pasir 2kg",
+          "qty": "1.00",
+          "unit_price": "35000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "35000.00"
+        },
+        {
+          "name": "Kopi Sachet 1 renteng",
+          "qty": "1.00",
+          "unit_price": "12500.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "12500.00"
+        }
+      ],
+      "computed_total": "233500.00",
+      "stated_total": "233500.00",
+      "reconciles": true,
+      "extraction_source": "llm",
+      "classification_source": "llm",
+      "audit_verdict": "ok",
+      "audit_source": "llm",
+      "flags": [],
+      "ledger_entries": [
+        {
+          "id": 18,
+          "job_id": "demo4-struk_warung_06",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Beras 10kg",
+          "amount": "110000.00"
+        },
+        {
+          "id": 19,
+          "job_id": "demo4-struk_warung_06",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Minyak Goreng 2L",
+          "amount": "76000.00"
+        },
+        {
+          "id": 20,
+          "job_id": "demo4-struk_warung_06",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Gula Pasir 2kg",
+          "amount": "35000.00"
+        },
+        {
+          "id": 21,
+          "job_id": "demo4-struk_warung_06",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Kopi Sachet 1 renteng",
+          "amount": "12500.00"
+        }
+      ],
+      "ledger_total": "233500.00",
+      "audit_trail": {
+        "extractor": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.083633664,
+            "prompt_tokens": 647,
+            "prompt_time": 0.03397454,
+            "completion_tokens": 400,
+            "completion_time": 0.424204486,
+            "total_tokens": 1047,
+            "total_time": 0.458179026,
+            "completion_tokens_details": {
+              "reasoning_tokens": 243
+            }
+          },
+          "error": null,
+          "dropped_items": 0,
+          "parser_info": null
+        },
+        "classifier": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.074757169,
+            "prompt_tokens": 467,
+            "prompt_time": 0.013052338,
+            "completion_tokens": 126,
+            "completion_time": 0.130141477,
+            "total_tokens": 593,
+            "total_time": 0.143193815,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 80
+            }
+          },
+          "error": null,
+          "rule_fallback_count": 0
+        },
+        "reconcile": {
+          "computed_total": "233500.00",
+          "stated_total": "233500.00",
+          "match": true,
+          "cash_account": "qris",
+          "store_name": "WARUNG SEMBAKO MAKMUR",
+          "date": "2026-12-04"
+        },
+        "auditor": {
+          "verdict": "ok",
+          "alasan": "semua item wajar",
+          "flags": [],
+          "source": "llm",
+          "model": "openai/gpt-oss-120b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.186016865,
+            "prompt_tokens": 603,
+            "prompt_time": 0.095140915,
+            "completion_tokens": 220,
+            "completion_time": 0.458216079,
+            "total_tokens": 823,
+            "total_time": 0.553356994,
+            "completion_tokens_details": {
+              "reasoning_tokens": 193
+            }
+          },
+          "error": null,
+          "computed_total": "233500.00",
+          "stated_total": "233500.00",
+          "reconciles": true
+        }
+      }
+    },
+    {
+      "file": "struk_warung_07.txt",
+      "label": "Struk 07 — Toko Sinar Abadi (4 Des)",
+      "source": "text",
+      "text": "TOKO SINAR ABADI\n04/12/2026 11:05\nRokok Djarum 1x 32000\nAir Mineral 600ml 6x 4000\nRoti Tawar 2x 15000\nSusu UHT 1x 17500\nPermen 5x 1000\nTOTAL 108500\nTUNAI 110000\nKEMBALI 1500\nTerima kasih",
+      "job_id": "demo4-struk_warung_07",
+      "status": "done",
+      "store_name": "TOKO SINAR ABADI",
+      "date": "2026-12-04",
+      "cash_account": "tunai",
+      "items": [
+        {
+          "name": "Rokok Djarum",
+          "qty": "1.00",
+          "unit_price": "32000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "32000.00"
+        },
+        {
+          "name": "Air Mineral 600ml",
+          "qty": "6.00",
+          "unit_price": "4000.00",
+          "category": "lainnya",
+          "confidence": 0.95,
+          "subtotal": "24000.00"
+        },
+        {
+          "name": "Roti Tawar",
+          "qty": "2.00",
+          "unit_price": "15000.00",
+          "category": "lainnya",
+          "confidence": 0.95,
+          "subtotal": "30000.00"
+        },
+        {
+          "name": "Susu UHT",
+          "qty": "1.00",
+          "unit_price": "17500.00",
+          "category": "lainnya",
+          "confidence": 0.95,
+          "subtotal": "17500.00"
+        },
+        {
+          "name": "Permen",
+          "qty": "5.00",
+          "unit_price": "1000.00",
+          "category": "lainnya",
+          "confidence": 0.95,
+          "subtotal": "5000.00"
+        }
+      ],
+      "computed_total": "108500.00",
+      "stated_total": "108500.00",
+      "reconciles": true,
+      "extraction_source": "llm",
+      "classification_source": "llm",
+      "audit_verdict": "ok",
+      "audit_source": "llm",
+      "flags": [],
+      "ledger_entries": [
+        {
+          "id": 22,
+          "job_id": "demo4-struk_warung_07",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Rokok Djarum",
+          "amount": "32000.00"
+        },
+        {
+          "id": 23,
+          "job_id": "demo4-struk_warung_07",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "lainnya",
+          "account": "tunai",
+          "description": "Air Mineral 600ml",
+          "amount": "24000.00"
+        },
+        {
+          "id": 24,
+          "job_id": "demo4-struk_warung_07",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "lainnya",
+          "account": "tunai",
+          "description": "Roti Tawar",
+          "amount": "30000.00"
+        },
+        {
+          "id": 25,
+          "job_id": "demo4-struk_warung_07",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "lainnya",
+          "account": "tunai",
+          "description": "Susu UHT",
+          "amount": "17500.00"
+        },
+        {
+          "id": 26,
+          "job_id": "demo4-struk_warung_07",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "lainnya",
+          "account": "tunai",
+          "description": "Permen",
+          "amount": "5000.00"
+        }
+      ],
+      "ledger_total": "108500.00",
+      "audit_trail": {
+        "extractor": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.175611878,
+            "prompt_tokens": 651,
+            "prompt_time": 0.03398745,
+            "completion_tokens": 444,
+            "completion_time": 0.484148009,
+            "total_tokens": 1095,
+            "total_time": 0.518135459,
+            "completion_tokens_details": {
+              "reasoning_tokens": 276
+            }
+          },
+          "error": null,
+          "dropped_items": 0,
+          "parser_info": null
+        },
+        "classifier": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.169376488,
+            "prompt_tokens": 467,
+            "prompt_time": 0.027927852,
+            "completion_tokens": 269,
+            "completion_time": 0.278941286,
+            "total_tokens": 736,
+            "total_time": 0.306869138,
+            "completion_tokens_details": {
+              "reasoning_tokens": 211
+            }
+          },
+          "error": null,
+          "rule_fallback_count": 0
+        },
+        "reconcile": {
+          "computed_total": "108500.00",
+          "stated_total": "108500.00",
+          "match": true,
+          "cash_account": "tunai",
+          "store_name": "TOKO SINAR ABADI",
+          "date": "2026-12-04"
+        },
+        "auditor": {
+          "verdict": "ok",
+          "alasan": "semua item wajar",
+          "flags": [],
+          "source": "llm",
+          "model": "openai/gpt-oss-120b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.230659962,
+            "prompt_tokens": 623,
+            "prompt_time": 0.031364745,
+            "completion_tokens": 283,
+            "completion_time": 0.608395422,
+            "total_tokens": 906,
+            "total_time": 0.639760167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 256
+            }
+          },
+          "error": null,
+          "computed_total": "108500.00",
+          "stated_total": "108500.00",
+          "reconciles": true
+        }
+      }
+    },
+    {
+      "file": "struk_warung_08.txt",
+      "label": "Struk 08 — Warung Berkah Jaya (4 Des)",
+      "source": "text",
+      "text": "WARUNG BERKAH JAYA\nJl. Raya Serpong No. 12\n04/12/2026 07:30\nIndomie Goreng 3x 3500\nTelur 1/2kg 1x 14000\nTeh Botol 2x 5000\nTOTAL 34500\nTUNAI 50000\nKEMBALI 15500\nTerima kasih",
+      "job_id": "demo4-struk_warung_08",
+      "status": "done",
+      "store_name": "WARUNG BERKAH JAYA",
+      "date": "2026-12-04",
+      "cash_account": "tunai",
+      "items": [
+        {
+          "name": "Indomie Goreng",
+          "qty": "3.00",
+          "unit_price": "3500.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "10500.00"
+        },
+        {
+          "name": "Telur 1/2kg",
+          "qty": "1.00",
+          "unit_price": "14000.00",
+          "category": "lainnya",
+          "confidence": 0.95,
+          "subtotal": "14000.00"
+        },
+        {
+          "name": "Teh Botol",
+          "qty": "2.00",
+          "unit_price": "5000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "10000.00"
+        }
+      ],
+      "computed_total": "34500.00",
+      "stated_total": "34500.00",
+      "reconciles": true,
+      "extraction_source": "llm",
+      "classification_source": "llm",
+      "audit_verdict": "ok",
+      "audit_source": "llm",
+      "flags": [],
+      "ledger_entries": [
+        {
+          "id": 27,
+          "job_id": "demo4-struk_warung_08",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Indomie Goreng",
+          "amount": "10500.00"
+        },
+        {
+          "id": 28,
+          "job_id": "demo4-struk_warung_08",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "lainnya",
+          "account": "tunai",
+          "description": "Telur 1/2kg",
+          "amount": "14000.00"
+        },
+        {
+          "id": 29,
+          "job_id": "demo4-struk_warung_08",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Teh Botol",
+          "amount": "10000.00"
+        }
+      ],
+      "ledger_total": "34500.00",
+      "audit_trail": {
+        "extractor": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.167192626,
+            "prompt_tokens": 642,
+            "prompt_time": 0.033817831,
+            "completion_tokens": 326,
+            "completion_time": 0.343515719,
+            "total_tokens": 968,
+            "total_time": 0.37733355,
+            "completion_tokens_details": {
+              "reasoning_tokens": 201
+            }
+          },
+          "error": null,
+          "dropped_items": 0,
+          "parser_info": null
+        },
+        "classifier": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 3,
+          "delays": [
+            2.0,
+            4.0
+          ],
+          "usage": {
+            "queue_time": 0.075144433,
+            "prompt_tokens": 447,
+            "prompt_time": 0.024225791,
+            "completion_tokens": 136,
+            "completion_time": 0.14749047,
+            "total_tokens": 583,
+            "total_time": 0.171716261,
+            "completion_tokens_details": {
+              "reasoning_tokens": 97
+            }
+          },
+          "error": null,
+          "rule_fallback_count": 0
+        },
+        "reconcile": {
+          "computed_total": "34500.00",
+          "stated_total": "34500.00",
+          "match": true,
+          "cash_account": "tunai",
+          "store_name": "WARUNG BERKAH JAYA",
+          "date": "2026-12-04"
+        },
+        "auditor": {
+          "verdict": "ok",
+          "alasan": "semua item wajar",
+          "flags": [],
+          "source": "llm",
+          "model": "openai/gpt-oss-120b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.085749489,
+            "prompt_tokens": 566,
+            "prompt_time": 0.082874867,
+            "completion_tokens": 210,
+            "completion_time": 1.854356058,
+            "total_tokens": 776,
+            "total_time": 1.9372309250000002,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 183
+            }
+          },
+          "error": null,
+          "computed_total": "34500.00",
+          "stated_total": "34500.00",
+          "reconciles": true
+        }
+      }
+    },
+    {
+      "file": "struk_warung_09.txt",
+      "label": "Struk 09 — Toko Sinar Pagi (4 Des)",
+      "source": "text",
+      "text": "TOKO KELONTONG SINAR PAGI\nNo. 45 — 4 Des 2026\nBeras 5kg 1x 55000\nMinyak Goreng 1L Rp 38.000\nSabun Cuci Piring 1x 9500\nTissue 2x 8000\nGula Merah 1x 15000\nTOTAL Rp 133.500\nTUNAI\nTerima kasih",
+      "job_id": "demo4-struk_warung_09",
+      "status": "done",
+      "store_name": "TOKO KELONTONG SINAR PAGI",
+      "date": "2026-12-04",
+      "cash_account": "tunai",
+      "items": [
+        {
+          "name": "Beras 5kg",
+          "qty": "1.00",
+          "unit_price": "55000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "55000.00"
+        },
+        {
+          "name": "Minyak Goreng 1L",
+          "qty": "1.00",
+          "unit_price": "38000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "38000.00"
+        },
+        {
+          "name": "Sabun Cuci Piring",
+          "qty": "1.00",
+          "unit_price": "9500.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "9500.00"
+        },
+        {
+          "name": "Tissue",
+          "qty": "2.00",
+          "unit_price": "8000.00",
+          "category": "lainnya",
+          "confidence": 0.95,
+          "subtotal": "16000.00"
+        },
+        {
+          "name": "Gula Merah",
+          "qty": "1.00",
+          "unit_price": "15000.00",
+          "category": "dagangan",
+          "confidence": 0.95,
+          "subtotal": "15000.00"
+        }
+      ],
+      "computed_total": "133500.00",
+      "stated_total": "133500.00",
+      "reconciles": true,
+      "extraction_source": "llm",
+      "classification_source": "llm",
+      "audit_verdict": "ok",
+      "audit_source": "llm",
+      "flags": [],
+      "ledger_entries": [
+        {
+          "id": 30,
+          "job_id": "demo4-struk_warung_09",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Beras 5kg",
+          "amount": "55000.00"
+        },
+        {
+          "id": 31,
+          "job_id": "demo4-struk_warung_09",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Minyak Goreng 1L",
+          "amount": "38000.00"
+        },
+        {
+          "id": 32,
+          "job_id": "demo4-struk_warung_09",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Sabun Cuci Piring",
+          "amount": "9500.00"
+        },
+        {
+          "id": 33,
+          "job_id": "demo4-struk_warung_09",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "lainnya",
+          "account": "tunai",
+          "description": "Tissue",
+          "amount": "16000.00"
+        },
+        {
+          "id": 34,
+          "job_id": "demo4-struk_warung_09",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Gula Merah",
+          "amount": "15000.00"
+        }
+      ],
+      "ledger_total": "133500.00",
+      "audit_trail": {
+        "extractor": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.074870955,
+            "prompt_tokens": 649,
+            "prompt_time": 0.034367148,
+            "completion_tokens": 471,
+            "completion_time": 0.493334093,
+            "total_tokens": 1120,
+            "total_time": 0.527701241,
+            "completion_tokens_details": {
+              "reasoning_tokens": 296
+            }
+          },
+          "error": null,
+          "dropped_items": 0,
+          "parser_info": null
+        },
+        "classifier": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 3,
+          "delays": [
+            2.0,
+            4.0
+          ],
+          "usage": {
+            "queue_time": 0.114717232,
+            "prompt_tokens": 468,
+            "prompt_time": 0.027542493,
+            "completion_tokens": 266,
+            "completion_time": 0.272469799,
+            "total_tokens": 734,
+            "total_time": 0.300012292,
+            "completion_tokens_details": {
+              "reasoning_tokens": 211
+            }
+          },
+          "error": null,
+          "rule_fallback_count": 0
+        },
+        "reconcile": {
+          "computed_total": "133500.00",
+          "stated_total": "133500.00",
+          "match": true,
+          "cash_account": "tunai",
+          "store_name": "TOKO KELONTONG SINAR PAGI",
+          "date": "2026-12-04"
+        },
+        "auditor": {
+          "verdict": "ok",
+          "alasan": "semua item wajar",
+          "flags": [],
+          "source": "llm",
+          "model": "openai/gpt-oss-120b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.115992809,
+            "prompt_tokens": 627,
+            "prompt_time": 0.058941893,
+            "completion_tokens": 246,
+            "completion_time": 0.508824743,
+            "total_tokens": 873,
+            "total_time": 0.567766636,
+            "completion_tokens_details": {
+              "reasoning_tokens": 219
+            }
+          },
+          "error": null,
+          "computed_total": "133500.00",
+          "stated_total": "133500.00",
+          "reconciles": true
+        }
+      }
+    },
+    {
+      "file": "chat_orderan_10.txt",
+      "label": "Chat 10 — Orderan Pak Budi (QRIS)",
+      "source": "chat",
+      "text": "[10:15] Pak Budi: Pagi, pesan kopi kapal api 2 renteng, gula pasir 2 kg, indomie goreng 10 ya\n[10:18] Warung Berkah: Siap Pak. Kopi 2x 25000, Gula 2x 17500, Indomie 10x 3500. Total 120000 ya Pak\n[10:19] Pak Budi: Oke, saya bayar QRIS",
+      "job_id": "demo4-chat_orderan_10",
+      "status": "done",
+      "store_name": "Warung Berkah",
+      "date": null,
+      "cash_account": "qris",
+      "items": [
+        {
+          "name": "Kopi",
+          "qty": "2.00",
+          "unit_price": "25000.00",
+          "category": "dagangan",
+          "confidence": 0.9,
+          "subtotal": "50000.00"
+        },
+        {
+          "name": "Gula",
+          "qty": "2.00",
+          "unit_price": "17500.00",
+          "category": "dagangan",
+          "confidence": 0.9,
+          "subtotal": "35000.00"
+        },
+        {
+          "name": "Indomie",
+          "qty": "10.00",
+          "unit_price": "3500.00",
+          "category": "dagangan",
+          "confidence": 0.9,
+          "subtotal": "35000.00"
+        }
+      ],
+      "computed_total": "120000.00",
+      "stated_total": "120000.00",
+      "reconciles": true,
+      "extraction_source": "llm",
+      "classification_source": "llm",
+      "audit_verdict": "ok",
+      "audit_source": "llm",
+      "flags": [],
+      "ledger_entries": [
+        {
+          "id": 35,
+          "job_id": "demo4-chat_orderan_10",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Kopi",
+          "amount": "50000.00"
+        },
+        {
+          "id": 36,
+          "job_id": "demo4-chat_orderan_10",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Gula",
+          "amount": "35000.00"
+        },
+        {
+          "id": 37,
+          "job_id": "demo4-chat_orderan_10",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Indomie",
+          "amount": "35000.00"
+        }
+      ],
+      "ledger_total": "120000.00",
+      "audit_trail": {
+        "extractor": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 2,
+          "delays": [
+            2.0
+          ],
+          "usage": {
+            "queue_time": 0.074767418,
+            "prompt_tokens": 653,
+            "prompt_time": 0.009289992,
+            "completion_tokens": 321,
+            "completion_time": 0.330856098,
+            "total_tokens": 974,
+            "total_time": 0.34014609,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 213
+            }
+          },
+          "error": null,
+          "dropped_items": 0,
+          "parser_info": null
+        },
+        "classifier": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.136376103,
+            "prompt_tokens": 449,
+            "prompt_time": 0.024902382,
+            "completion_tokens": 86,
+            "completion_time": 0.093342351,
+            "total_tokens": 535,
+            "total_time": 0.118244733,
+            "completion_tokens_details": {
+              "reasoning_tokens": 48
+            }
+          },
+          "error": null,
+          "rule_fallback_count": 0
+        },
+        "reconcile": {
+          "computed_total": "120000.00",
+          "stated_total": "120000.00",
+          "match": true,
+          "cash_account": "qris",
+          "store_name": "Warung Berkah",
+          "date": null
+        },
+        "auditor": {
+          "verdict": "ok",
+          "alasan": "semua item wajar",
+          "flags": [],
+          "source": "llm",
+          "model": "openai/gpt-oss-120b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.177636253,
+            "prompt_tokens": 546,
+            "prompt_time": 0.013205305,
+            "completion_tokens": 183,
+            "completion_time": 0.504893592,
+            "total_tokens": 729,
+            "total_time": 0.518098897,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 156
+            }
+          },
+          "error": null,
+          "computed_total": "120000.00",
+          "stated_total": "120000.00",
+          "reconciles": true
+        }
+      }
+    },
+    {
+      "file": "chat_orderan_11.txt",
+      "label": "Chat 11 — Orderan Bu Ani (transfer)",
+      "source": "chat",
+      "text": "[14:40] Bu Ani: Sore, mau pesan beras 10kg 1, minyak goreng 2L 2, teh botol 1 dus ya\n[14:45] Warung Berkah: Siap Bu. Beras 10kg 1x 110000, Minyak 2L 2x 38000, Teh Botol 24x 5000. Total 306000 ya Bu\n[14:46] Bu Ani: Oke, transfer ya",
+      "job_id": "demo4-chat_orderan_11",
+      "status": "done",
+      "store_name": "WARUNG BERKAH",
+      "date": null,
+      "cash_account": "transfer",
+      "items": [
+        {
+          "name": "Beras 10kg",
+          "qty": "1.00",
+          "unit_price": "110000.00",
+          "category": "dagangan",
+          "confidence": 0.9,
+          "subtotal": "110000.00"
+        },
+        {
+          "name": "Minyak 2L",
+          "qty": "2.00",
+          "unit_price": "38000.00",
+          "category": "dagangan",
+          "confidence": 0.9,
+          "subtotal": "76000.00"
+        },
+        {
+          "name": "Teh Botol",
+          "qty": "24.00",
+          "unit_price": "5000.00",
+          "category": "dagangan",
+          "confidence": 0.9,
+          "subtotal": "120000.00"
+        }
+      ],
+      "computed_total": "306000.00",
+      "stated_total": "306000.00",
+      "reconciles": true,
+      "extraction_source": "llm",
+      "classification_source": "llm",
+      "audit_verdict": "ok",
+      "audit_source": "llm",
+      "flags": [],
+      "ledger_entries": [
+        {
+          "id": 38,
+          "job_id": "demo4-chat_orderan_11",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "transfer",
+          "description": "Beras 10kg",
+          "amount": "110000.00"
+        },
+        {
+          "id": 39,
+          "job_id": "demo4-chat_orderan_11",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "transfer",
+          "description": "Minyak 2L",
+          "amount": "76000.00"
+        },
+        {
+          "id": 40,
+          "job_id": "demo4-chat_orderan_11",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "transfer",
+          "description": "Teh Botol",
+          "amount": "120000.00"
+        }
+      ],
+      "ledger_total": "306000.00",
+      "audit_trail": {
+        "extractor": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 3,
+          "delays": [
+            2.0,
+            4.0
+          ],
+          "usage": {
+            "queue_time": 0.075114464,
+            "prompt_tokens": 661,
+            "prompt_time": 0.034747295,
+            "completion_tokens": 303,
+            "completion_time": 0.310545317,
+            "total_tokens": 964,
+            "total_time": 0.345292612,
+            "completion_tokens_details": {
+              "reasoning_tokens": 187
+            }
+          },
+          "error": null,
+          "dropped_items": 0,
+          "parser_info": null
+        },
+        "classifier": {
+          "source": "llm",
+          "model": "openai/gpt-oss-20b",
+          "attempts": 3,
+          "delays": [
+            2.0,
+            4.0
+          ],
+          "usage": {
+            "queue_time": 0.21054155,
+            "prompt_tokens": 465,
+            "prompt_time": 0.025253154,
+            "completion_tokens": 99,
+            "completion_time": 0.105107511,
+            "total_tokens": 564,
+            "total_time": 0.130360665,
+            "completion_tokens_details": {
+              "reasoning_tokens": 61
+            }
+          },
+          "error": null,
+          "rule_fallback_count": 0
+        },
+        "reconcile": {
+          "computed_total": "306000.00",
+          "stated_total": "306000.00",
+          "match": true,
+          "cash_account": "transfer",
+          "store_name": "WARUNG BERKAH",
+          "date": null
+        },
+        "auditor": {
+          "verdict": "ok",
+          "alasan": "semua item wajar",
+          "flags": [],
+          "source": "llm",
+          "model": "openai/gpt-oss-120b",
+          "attempts": 1,
+          "delays": [],
+          "usage": {
+            "queue_time": 0.115325036,
+            "prompt_tokens": 554,
+            "prompt_time": 0.014603511,
+            "completion_tokens": 247,
+            "completion_time": 0.524022893,
+            "total_tokens": 801,
+            "total_time": 0.538626404,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 220
+            }
+          },
+          "error": null,
+          "computed_total": "306000.00",
+          "stated_total": "306000.00",
+          "reconciles": true
+        }
+      }
+    }
+  ],
+  "ledger_by_date": {
+    "2026-12-02": {
+      "pemasukan": "0",
+      "pengeluaran": "238500.00",
+      "saldo": "-238500.00",
+      "entries": [
+        {
+          "id": 1,
+          "job_id": "demo4-struk_warung_01",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Beras 5kg",
+          "amount": "55000.00"
+        },
+        {
+          "id": 2,
+          "job_id": "demo4-struk_warung_01",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Minyak Goreng 1L",
+          "amount": "76000.00"
+        },
+        {
+          "id": 3,
+          "job_id": "demo4-struk_warung_01",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Gula Pasir 1kg",
+          "amount": "17500.00"
+        },
+        {
+          "id": 4,
+          "job_id": "demo4-struk_warung_01",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Kopi Kapal Api",
+          "amount": "12500.00"
+        },
+        {
+          "id": 5,
+          "job_id": "demo4-struk_warung_01",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Indomie Goreng",
+          "amount": "17500.00"
+        },
+        {
+          "id": 6,
+          "job_id": "demo4-struk_warung_02",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Rokok Surya 16",
+          "amount": "28000.00"
+        },
+        {
+          "id": 7,
+          "job_id": "demo4-struk_warung_02",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Teh Botol Sosro",
+          "amount": "5000.00"
+        },
+        {
+          "id": 8,
+          "job_id": "demo4-struk_warung_02",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "operasional",
+          "account": "tunai",
+          "description": "Kantong Plastik 1 pack",
+          "amount": "8000.00"
+        },
+        {
+          "id": 9,
+          "job_id": "demo4-struk_warung_02",
+          "date": "2026-12-02",
+          "kind": "keluar",
+          "category": "operasional",
+          "account": "tunai",
+          "description": "Gas LPG 3kg",
+          "amount": "19000.00"
+        }
+      ]
+    },
+    "2026-12-03": {
+      "pemasukan": "0",
+      "pengeluaran": "132000.00",
+      "saldo": "-132000.00",
+      "entries": [
+        {
+          "id": 13,
+          "job_id": "demo4-struk_warung_05",
+          "date": "2026-12-03",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Telur Ayam 1kg",
+          "amount": "56000.00"
+        },
+        {
+          "id": 14,
+          "job_id": "demo4-struk_warung_05",
+          "date": "2026-12-03",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Kecap Manis",
+          "amount": "18000.00"
+        },
+        {
+          "id": 15,
+          "job_id": "demo4-struk_warung_05",
+          "date": "2026-12-03",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Mie Instan",
+          "amount": "35000.00"
+        },
+        {
+          "id": 16,
+          "job_id": "demo4-struk_warung_05",
+          "date": "2026-12-03",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Sabun Mandi",
+          "amount": "11000.00"
+        },
+        {
+          "id": 17,
+          "job_id": "demo4-struk_warung_05",
+          "date": "2026-12-03",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Teh Celup",
+          "amount": "12000.00"
+        }
+      ]
+    },
+    "2026-12-04": {
+      "pemasukan": "574500.00",
+      "pengeluaran": "510000.00",
+      "saldo": "64500.00",
+      "entries": [
+        {
+          "id": 10,
+          "job_id": "demo4-chat_orderan_03",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "transfer",
+          "description": "Beras 5kg",
+          "amount": "55000.00"
+        },
+        {
+          "id": 11,
+          "job_id": "demo4-chat_orderan_03",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "transfer",
+          "description": "Minyak",
+          "amount": "76000.00"
+        },
+        {
+          "id": 12,
+          "job_id": "demo4-chat_orderan_03",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "transfer",
+          "description": "Gula",
+          "amount": "17500.00"
+        },
+        {
+          "id": 18,
+          "job_id": "demo4-struk_warung_06",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Beras 10kg",
+          "amount": "110000.00"
+        },
+        {
+          "id": 19,
+          "job_id": "demo4-struk_warung_06",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Minyak Goreng 2L",
+          "amount": "76000.00"
+        },
+        {
+          "id": 20,
+          "job_id": "demo4-struk_warung_06",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Gula Pasir 2kg",
+          "amount": "35000.00"
+        },
+        {
+          "id": 21,
+          "job_id": "demo4-struk_warung_06",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Kopi Sachet 1 renteng",
+          "amount": "12500.00"
+        },
+        {
+          "id": 22,
+          "job_id": "demo4-struk_warung_07",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Rokok Djarum",
+          "amount": "32000.00"
+        },
+        {
+          "id": 23,
+          "job_id": "demo4-struk_warung_07",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "lainnya",
+          "account": "tunai",
+          "description": "Air Mineral 600ml",
+          "amount": "24000.00"
+        },
+        {
+          "id": 24,
+          "job_id": "demo4-struk_warung_07",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "lainnya",
+          "account": "tunai",
+          "description": "Roti Tawar",
+          "amount": "30000.00"
+        },
+        {
+          "id": 25,
+          "job_id": "demo4-struk_warung_07",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "lainnya",
+          "account": "tunai",
+          "description": "Susu UHT",
+          "amount": "17500.00"
+        },
+        {
+          "id": 26,
+          "job_id": "demo4-struk_warung_07",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "lainnya",
+          "account": "tunai",
+          "description": "Permen",
+          "amount": "5000.00"
+        },
+        {
+          "id": 27,
+          "job_id": "demo4-struk_warung_08",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Indomie Goreng",
+          "amount": "10500.00"
+        },
+        {
+          "id": 28,
+          "job_id": "demo4-struk_warung_08",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "lainnya",
+          "account": "tunai",
+          "description": "Telur 1/2kg",
+          "amount": "14000.00"
+        },
+        {
+          "id": 29,
+          "job_id": "demo4-struk_warung_08",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Teh Botol",
+          "amount": "10000.00"
+        },
+        {
+          "id": 30,
+          "job_id": "demo4-struk_warung_09",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Beras 5kg",
+          "amount": "55000.00"
+        },
+        {
+          "id": 31,
+          "job_id": "demo4-struk_warung_09",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Minyak Goreng 1L",
+          "amount": "38000.00"
+        },
+        {
+          "id": 32,
+          "job_id": "demo4-struk_warung_09",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Sabun Cuci Piring",
+          "amount": "9500.00"
+        },
+        {
+          "id": 33,
+          "job_id": "demo4-struk_warung_09",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "lainnya",
+          "account": "tunai",
+          "description": "Tissue",
+          "amount": "16000.00"
+        },
+        {
+          "id": 34,
+          "job_id": "demo4-struk_warung_09",
+          "date": "2026-12-04",
+          "kind": "keluar",
+          "category": "dagangan",
+          "account": "tunai",
+          "description": "Gula Merah",
+          "amount": "15000.00"
+        },
+        {
+          "id": 35,
+          "job_id": "demo4-chat_orderan_10",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Kopi",
+          "amount": "50000.00"
+        },
+        {
+          "id": 36,
+          "job_id": "demo4-chat_orderan_10",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Gula",
+          "amount": "35000.00"
+        },
+        {
+          "id": 37,
+          "job_id": "demo4-chat_orderan_10",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "qris",
+          "description": "Indomie",
+          "amount": "35000.00"
+        },
+        {
+          "id": 38,
+          "job_id": "demo4-chat_orderan_11",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "transfer",
+          "description": "Beras 10kg",
+          "amount": "110000.00"
+        },
+        {
+          "id": 39,
+          "job_id": "demo4-chat_orderan_11",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "transfer",
+          "description": "Minyak 2L",
+          "amount": "76000.00"
+        },
+        {
+          "id": 40,
+          "job_id": "demo4-chat_orderan_11",
+          "date": "2026-12-04",
+          "kind": "masuk",
+          "category": "dagangan",
+          "account": "transfer",
+          "description": "Teh Botol",
+          "amount": "120000.00"
+        }
+      ]
+    }
+  },
+  "ledger_totals": {
+    "entries": 40,
+    "pemasukan": "574500.00",
+    "pengeluaran": "880500.00",
+    "saldo": "-306000.00"
+  },
+  "review_open": [
+    {
+      "flag_id": 1,
+      "job_id": "demo4-struk_salah_total_04",
+      "kind": "total_tidak_cocok",
+      "detail": "Total tertera Rp 99.999 tidak sama dengan jumlah item Rp 148.500 (selisih Rp 48.501)",
+      "status": "open",
+      "computed_total": "148500.00",
+      "stated_total": "99999.00"
+    }
+  ]
+}

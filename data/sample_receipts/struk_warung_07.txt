@@ -1,0 +1,12 @@
+DATA SINTETIS — contoh struk warung untuk demo KasirLens (bukan transaksi nyata).
+TOKO SINAR ABADI
+04/12/2026 11:05
+Rokok Djarum 1x 32000
+Air Mineral 600ml 6x 4000
+Roti Tawar 2x 15000
+Susu UHT 1x 17500
+Permen 5x 1000
+TOTAL 108500
+TUNAI 110000
+KEMBALI 1500
+Terima kasih

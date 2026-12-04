@@ -1,0 +1,10 @@
+DATA SINTETIS — contoh struk warung untuk demo KasirLens (bukan transaksi nyata).
+WARUNG SEMBAKO MAKMUR
+Jl. Raya Bogor KM 12 — 4 Des 2026
+Beras 10kg Rp 110.000
+Minyak Goreng 2L Rp 76.000
+Gula Pasir 2kg Rp 35.000
+Kopi Sachet 1 renteng Rp 12.500
+TOTAL Rp 233.500
+QRIS
+Terima kasih sudah berbelanja

@@ -1,0 +1,11 @@
+DATA SINTETIS — contoh struk warung untuk demo KasirLens (bukan transaksi nyata).
+TOKO KELONTONG SINAR PAGI
+No. 45 — 4 Des 2026
+Beras 5kg 1x 55000
+Minyak Goreng 1L Rp 38.000
+Sabun Cuci Piring 1x 9500
+Tissue 2x 8000
+Gula Merah 1x 15000
+TOTAL Rp 133.500
+TUNAI
+Terima kasih

@@ -1,0 +1,13 @@
+DATA SINTETIS — contoh struk warung untuk demo KasirLens (bukan transaksi nyata).
+TOKO KELONTONG BERKAH JAYA
+Jl. Merdeka No. 8
+03/12/2026 08:40
+Telur Ayam 1kg 2x 28000
+Kecap Manis 1x 18000
+Mie Instan 10x 3500
+Sabun Mandi 2x 5500
+Teh Celup 1x 12000
+TOTAL 132000
+TUNAI 150000
+KEMBALI 18000
+Terima kasih

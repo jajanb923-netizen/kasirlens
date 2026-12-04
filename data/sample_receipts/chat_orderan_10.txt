@@ -1,0 +1,4 @@
+DATA SINTETIS — contoh chat orderan pelanggan untuk demo KasirLens (bukan transaksi nyata).
+[10:15] Pak Budi: Pagi, pesan kopi kapal api 2 renteng, gula pasir 2 kg, indomie goreng 10 ya
+[10:18] Warung Berkah: Siap Pak. Kopi 2x 25000, Gula 2x 17500, Indomie 10x 3500. Total 120000 ya Pak
+[10:19] Pak Budi: Oke, saya bayar QRIS

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KasirLens — Buku Kas Warung Multi-Agen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>KasirLens</h1>
+    <p class="tagline">Buku kas warung &amp; UMKM — multi-agent bookkeeping copilot.</p>
+    <p class="tagline-sub">Struk belanja dan chat orderan pelanggan diubah menjadi buku kas harian
+      terverifikasi. Empat agen bekerja berurutan (Extractor → Classifier →
+      Auditor → Reporter) di atas satu blackboard ledger. Semua penjumlahan uang
+      dihitung kode deterministik (Decimal), <strong>bukan</strong> oleh LLM —
+      LLM hanya mengekstrak dan mengklasifikasi.</p>
+    <p><span class="badge badge-demo">DATA DEMO SINTETIS</span>
+       <span class="badge" id="mode-badge">Mode: memeriksa…</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Pengaturan API -->
+  <section class="card" id="api-settings">
+    <h2>Pengaturan API</h2>
+    <p class="muted">Frontend ini statis. Semua data diambil dari API KasirLens (FastAPI).
+      Bila API tidak terjangkau, gunakan Mode Demo di bawah.</p>
+    <label for="api-base">Base URL API</label>
+    <div class="row">
+      <input type="url" id="api-base" value="https://kunyuk95-kasirlens.hf.space"
+             placeholder="https://kunyuk95-kasirlens.hf.space" spellcheck="false">
+      <button type="button" id="btn-save-api">Simpan &amp; Periksa</button>
+    </div>
+    <div class="row presets">
+      <button type="button" class="btn-small" data-preset="https://kunyuk95-kasirlens.hf.space">Preset: Space</button>
+      <button type="button" class="btn-small" data-preset="http://127.0.0.1:8000">Preset: Lokal (http://127.0.0.1:8000)</button>
+      <button type="button" class="btn-small" id="btn-check-health">Periksa Koneksi</button>
+    </div>
+    <p id="conn-status" class="status-line" role="status">Memeriksa…</p>
+  </section>
+
+  <!-- Mode Demo -->
+  <section class="card" id="demo-section">
+    <h2>Mode Demo</h2>
+    <p class="muted">Menampilkan hasil pipeline yang tersimpan dari
+      <code>demo_results.json</code> (dijalankan 4 Des 2026, Groq live).
+      Bukan API live — tidak ada data yang dikirim ke server.</p>
+    <button type="button" id="btn-demo" class="btn-big">▶ Jalankan Demo</button>
+    <button type="button" id="btn-exit-demo" class="btn-small" hidden>Keluar dari Mode Demo</button>
+    <p id="demo-info" class="status-line" hidden></p>
+  </section>
+
+  <!-- Intake -->
+  <section class="card" id="intake-section">
+    <h2>Catat Transaksi Baru</h2>
+    <p class="muted" id="intake-hint">Tempel teks struk belanja atau chat orderan pelanggan.
+      Chat orderan dicatat sebagai pemasukan; struk belanja sebagai pengeluaran.</p>
+    <label for="intake-source">Sumber</label>
+    <select id="intake-source">
+      <option value="text">Struk belanja</option>
+      <option value="chat">Chat orderan</option>
+    </select>
+    <label for="intake-text">Teks struk / chat</label>
+    <textarea id="intake-text" rows="8"
+      placeholder="Contoh:&#10;WARUNG BERKAH JAYA&#10;Beras 5kg  1 x 55.000&#10;Minyak 1L  2 x 38.000&#10;TOTAL  131.000"></textarea>
+    <div class="row">
+      <button type="button" id="btn-intake">Kirim ke Pipeline</button>
+      <button type="button" id="btn-refresh-job" class="btn-small" hidden>Muat Ulang Status Job</button>
+    </div>
+    <p id="intake-status" class="status-line" role="status"></p>
+    <div id="job-result" hidden>
+      <h3>Hasil Job <span id="job-id"></span></h3>
+      <p>Status: <strong id="job-status"></strong></p>
+      <div id="job-audit"></div>
+    </div>
+  </section>
+
+  <!-- Upload foto -->
+  <section class="card" id="photo-section">
+    <h2>Upload Foto Struk</h2>
+    <p class="muted">OCR foto <strong>belum aktif</strong> di sprint ini — foto hanya
+      ditampilkan sebagai preview. Tempel teks struk di kolom di atas.</p>
+    <label for="photo-input">Pilih foto struk</label>
+    <input type="file" id="photo-input" accept="image/*">
+    <div id="photo-preview-wrap" hidden>
+      <img id="photo-preview" alt="Preview foto struk">
+      <p class="muted">OCR foto belum aktif di sprint ini — tempel teks struk di kolom di atas.</p>
+    </div>
+  </section>
+
+  <!-- Daftar job demo -->
+  <section class="card" id="demo-jobs-section" hidden>
+    <h2>Job Contoh (Mode Demo)</h2>
+    <p class="muted">Klik satu job untuk melihat detail dan jejak auditnya.</p>
+    <ul id="demo-job-list" class="job-list"></ul>
+    <div id="demo-job-detail" hidden>
+      <h3 id="demo-job-title"></h3>
+      <p id="demo-job-meta" class="muted"></p>
+      <div id="demo-job-items"></div>
+      <div id="demo-job-audit"></div>
+    </div>
+  </section>
+
+  <!-- Ledger -->
+  <section class="card" id="ledger-section">
+    <h2>Buku Kas Harian</h2>
+    <div class="row">
+      <label for="ledger-date">Tanggal</label>
+      <input type="date" id="ledger-date">
+      <label class="inline"><input type="checkbox" id="ledger-all"> Semua tanggal</label>
+      <button type="button" id="btn-ledger">Muat Ulang Ledger</button>
+    </div>
+    <p id="ledger-source" class="status-line"></p>
+    <div class="totals">
+      <div class="total-card"><span>Pemasukan</span><strong id="total-masuk">Rp 0</strong></div>
+      <div class="total-card"><span>Pengeluaran</span><strong id="total-keluar">Rp 0</strong></div>
+      <div class="total-card"><span>Saldo</span><strong id="total-saldo">Rp 0</strong></div>
+    </div>
+    <table id="ledger-table">
+      <thead>
+        <tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Akun</th><th>Deskripsi</th><th class="num">Jumlah</th></tr>
+      </thead>
+      <tbody id="ledger-body">
+        <tr><td colspan="6" class="muted">Belum ada data. Muat ledger atau jalankan demo.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Review -->
+  <section class="card" id="review-section">
+    <h2>Antrean Review</h2>
+    <p class="muted">Transaksi yang diveto auditor dan menunggu keputusan manusia.
+      Tidak masuk ledger sebelum diputuskan.</p>
+    <div class="row">
+      <button type="button" id="btn-review">Muat Ulang Review</button>
+    </div>
+    <p id="review-source" class="status-line"></p>
+    <ul id="review-list" class="review-list">
+      <li class="muted">Belum ada data. Muat antrean review atau jalankan demo.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Status backend:</strong> <span id="footer-backend">Space Hugging Face
+      (kunyuk95-kasirlens.hf.space) belum ada — deployment butuh login Hugging Face
+      dari pemilik akun. Sampai Space hidup, gunakan Mode Demo atau API lokal.</span></p>
+    <p>Repo GitHub: <a href="https://github.com/jajanb923-netizen/kasirlens">jajanb923-netizen/kasirlens</a></p>
+    <p>Dibangun untuk Zyrelyx Global AI Hackathon, sprint 1–7 Des 2026. Target submit Devpost 6 Des 2026.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

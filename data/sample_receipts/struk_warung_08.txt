@@ -1,0 +1,11 @@
+DATA SINTETIS — contoh struk warung untuk demo KasirLens (bukan transaksi nyata).
+WARUNG BERKAH JAYA
+Jl. Raya Serpong No. 12
+04/12/2026 07:30
+Indomie Goreng 3x 3500
+Telur 1/2kg 1x 14000
+Teh Botol 2x 5000
+TOTAL 34500
+TUNAI 50000
+KEMBALI 15500
+Terima kasih

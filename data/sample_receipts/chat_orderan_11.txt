@@ -1,0 +1,4 @@
+DATA SINTETIS — contoh chat orderan pelanggan untuk demo KasirLens (bukan transaksi nyata).
+[14:40] Bu Ani: Sore, mau pesan beras 10kg 1, minyak goreng 2L 2, teh botol 1 dus ya
+[14:45] Warung Berkah: Siap Bu. Beras 10kg 1x 110000, Minyak 2L 2x 38000, Teh Botol 24x 5000. Total 306000 ya Bu
+[14:46] Bu Ani: Oke, transfer ya

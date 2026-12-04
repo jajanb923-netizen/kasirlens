@@ -53,4 +53,13 @@ Semua nominal disimpan sebagai string `Decimal` (2 desimal, IDR). LLM
 ## Status
 
 Hari 1 (1 Des): skeleton + blackboard + stub agen + CI hijau.
+Hari 2 (2 Des): Extractor + Classifier + parser fallback + retry; pytest 62/62.
+Hari 3 (3 Des): Auditor + review queue + ledger Decimal; pytest 91/91.
+Hari 4 (4 Des): frontend statis GitHub Pages (`index.html` + `app.js` +
+`style.css`, tanpa build step) + 8 struk & 3 chat sintetis + mode demo
+sekali klik dari `demo_results.json` (hasil pipeline tersimpan, Groq live,
+11 job: 10 done + 1 veto); E2E lokal penuh hijau (intake → job → ledger →
+review → resolve); pytest tetap 91/91. Backend HF Spaces masih menunggu
+login user sebagai Kunyuk95 — frontend menampilkan status API dengan jujur
+dan jatuh ke mode demo bila API tidak terjangkau.
 Rencana penuh: [PLAN.md](../PLAN.md) (di folder kerja hackathon).
