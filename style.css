@@ -114,6 +114,9 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .total-card span { display: block; font-size: 0.85rem; color: var(--muted); }
 .total-card strong { font-size: 1.15rem; }
 
+/* Tabel lebar (ledger/item) digeser horizontal di layar kecil,
+   bukan memaksa halaman ikut melebar. */
+.table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
 th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
 th { color: var(--muted); font-size: 0.85rem; }

@@ -5,7 +5,8 @@ port 8130) lalu menguji lewat HTTP persis seperti yang dilakukan browser:
   1. GET /health -> ok
   2. Frontend statis: index.html / app.js / style.css / demo_results.json
      -> 200, berisi penanda yang benar
-  3. POST /api/intake struk benar -> done, jejak audit 4 agen, ledger terisi
+  3. POST /api/intake struk benar -> done, jejak audit 4 langkah
+     (Extractor, Classifier, reconcile, Auditor), ledger terisi
   4. POST /api/intake struk total salah -> review, flag total_tidak_cocok
   5. GET /api/review -> 1 flag terbuka, computed vs stated tampil
   6. POST /api/review/{id}/resolve setuju -> ledger bertambah (hitung-ulang)
@@ -20,6 +21,7 @@ Keluar kode 1 bila langkah mana pun tidak sesuai harapan.
 
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import subprocess
@@ -120,7 +122,7 @@ def main() -> int:
         all_ok &= check("intake 202", code == 202, f"HTTP {code}")
         all_ok &= check("status done", job.get("status") == "done", job.get("status"))
         trail = job.get("audit_trail", {})
-        all_ok &= check("jejak audit 4 agen",
+        all_ok &= check("jejak audit 4 langkah",
                          all(k in trail for k in ("extractor", "classifier", "reconcile", "auditor")),
                          f"kunci: {sorted(trail)}")
         all_ok &= check("auditor llm ok",
@@ -171,8 +173,12 @@ def main() -> int:
                          and led["total_pengeluaran"] == "280500.00",
                          f"{len(led['entries'])} entri, masuk {led['total_pemasukan']}, "
                          f"keluar {led['total_pengeluaran']}")
-        code, led4 = http("GET", f"{API}/api/ledger?date=2026-12-04")
-        all_ok &= check("ledger 2026-12-04: 3 entri masuk 120000",
+        # Chat 10 tidak memuat tanggal di teksnya, jadi entri ledger-nya
+        # bertanggal hari ini (waktu server) — jangan hardcode tanggal
+        # hari skrip ini pertama ditulis.
+        today = datetime.date.today().isoformat()
+        code, led4 = http("GET", f"{API}/api/ledger?date={today}")
+        all_ok &= check(f"ledger {today} (hari ini): 3 entri masuk 120000",
                          len(led4["entries"]) == 3 and led4["total_pemasukan"] == "120000.00",
                          f"{len(led4['entries'])} entri")
 

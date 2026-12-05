@@ -11,11 +11,13 @@
   <div class="wrap">
     <h1>KasirLens</h1>
     <p class="tagline">Buku kas warung &amp; UMKM — multi-agent bookkeeping copilot.</p>
-    <p class="tagline-sub">Struk belanja dan chat orderan pelanggan diubah menjadi buku kas harian
-      terverifikasi. Empat agen bekerja berurutan (Extractor → Classifier →
-      Auditor → Reporter) di atas satu blackboard ledger. Semua penjumlahan uang
-      dihitung kode deterministik (Decimal), <strong>bukan</strong> oleh LLM —
-      LLM hanya mengekstrak dan mengklasifikasi.</p>
+    <p class="tagline-sub">Teks struk belanja dan chat orderan pelanggan diubah menjadi buku kas harian
+      terverifikasi. Pipeline agen bekerja berurutan (Extractor → Classifier →
+      hitung-ulang Decimal → Auditor) di atas satu blackboard ledger; laporan
+      harian dihitung deterministik dari ledger (narasi Reporter LLM belum aktif
+      di sprint ini). Semua penjumlahan uang dihitung kode deterministik
+      (Decimal), <strong>bukan</strong> oleh LLM — LLM hanya mengekstrak,
+      mengklasifikasi, dan menilai kewajaran.</p>
     <p><span class="badge badge-demo">DATA DEMO SINTETIS</span>
        <span class="badge" id="mode-badge">Mode: memeriksa…</span></p>
   </div>
@@ -119,6 +121,7 @@
       <div class="total-card"><span>Pengeluaran</span><strong id="total-keluar">Rp 0</strong></div>
       <div class="total-card"><span>Saldo</span><strong id="total-saldo">Rp 0</strong></div>
     </div>
+    <div class="table-wrap">
     <table id="ledger-table">
       <thead>
         <tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Akun</th><th>Deskripsi</th><th class="num">Jumlah</th></tr>
@@ -127,6 +130,7 @@
         <tr><td colspan="6" class="muted">Belum ada data. Muat ledger atau jalankan demo.</td></tr>
       </tbody>
     </table>
+    </div>
   </section>
 
   <!-- Review -->

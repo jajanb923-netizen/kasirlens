@@ -1,22 +1,28 @@
-"""KasirLens API — FastAPI + SQLite blackboard ledger (Hari 1 skeleton).
+"""KasirLens API — FastAPI + SQLite blackboard ledger.
 
-Endpoint Hari 1:
-  GET  /health            — status service + DB
-  POST /api/intake        — terima teks struk/chat → job_id (pipeline agen: Hari 2–3)
-  GET  /api/jobs/{id}     — status pipeline + jejak audit
-  GET  /api/ledger        — entri buku kas + total (Decimal, dihitung server)
-  GET  /api/review        — antrean review manusia (flag auditor)
+Endpoint:
+  GET  /                          — info service + tautan docs/health
+  GET  /health                    — status service + DB
+  POST /api/intake                — teks struk/chat → pipeline sinkron
+                                    (Extractor → Classifier → reconcile
+                                    Decimal → Auditor) → status akhir
+                                    done/review/failed + jejak audit
+  POST /api/intake/photo          — STUB 501 (OCR foto belum aktif)
+  GET  /api/jobs/{id}             — status pipeline + jejak audit
+  GET  /api/ledger?date=          — entri buku kas + total (Decimal, server)
+  GET  /api/review                — antrean review manusia (flag auditor)
+  POST /api/review/{id}/resolve   — keputusan manusia atas veto auditor
 
-Upload gambar struk: stub Hari 1 (endpoint menerima tapi menolak dengan
-pesan jelas) — implementasi OCR/gambar di Hari 2.
+Laporan harian deterministik via GET /api/ledger; narasi Reporter LLM
+belum diimplementasikan (lihat app/agents/reporter.py).
 """
 
 from __future__ import annotations
 
-import os
 import uuid
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from . import db
@@ -29,6 +35,19 @@ app = FastAPI(
     title="KasirLens",
     description="Multi-agent bookkeeping copilot untuk warung & UMKM Indonesia.",
     version="0.1.0",
+)
+
+# Frontend statis hidup di origin lain (GitHub Pages) — tanpa CORS browser
+# memblokir semua panggilan live-mode. Izinkan hanya Pages proyek ini dan
+# localhost/127.0.0.1 (port berapa pun) untuk pengembangan lokal.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=(
+        r"https://jajanb923-netizen\.github\.io"
+        r"|http://(127\.0\.0\.1|localhost)(:\d+)?"
+    ),
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
 
 db.init_db()
@@ -48,8 +67,8 @@ def health():
 
 @app.post("/api/intake", response_model=JobOut, status_code=202)
 def intake(req: IntakeRequest):
-    """Terima teks struk/chat, jalankan pipeline Hari 3 (extract+classify
-    +audit). Status akhir "done" (lolos audit, masuk ledger) atau "review"
+    """Terima teks struk/chat, jalankan pipeline sinkron (extract+classify
+    +reconcile+audit). Status akhir "done" (lolos audit, masuk ledger) atau "review"
     (veto auditor, menunggu keputusan manusia). Jejak audit per agen ada
     di audit_trail.
     """
@@ -72,10 +91,10 @@ def intake(req: IntakeRequest):
 
 @app.post("/api/intake/photo", status_code=501)
 async def intake_photo(file: UploadFile = File(...)):
-    """Upload gambar struk — STUB Hari 1, implementasi Hari 2."""
+    """Upload gambar struk — STUB 501, OCR foto belum aktif di sprint ini."""
     return JSONResponse(
         status_code=501,
-        content={"detail": "Upload foto struk belum aktif (Hari 2). "
+        content={"detail": "Upload foto struk belum aktif (OCR belum ada). "
                            "Sementara pakai POST /api/intake dengan teks struk.",
                  "filename": file.filename},
     )

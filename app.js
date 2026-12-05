@@ -13,6 +13,11 @@ var LS_KEY = "kasirlens.api_base_url";
 var DEFAULT_API_BASE = "https://kunyuk95-kasirlens.hf.space";
 var LOCAL_API_BASE = "http://127.0.0.1:8000";
 var HEALTH_TIMEOUT_MS = 10000;
+/* Intake menjalankan 3 panggilan model berurutan (+ retry backoff bila
+ * Groq 429) di dalam satu request sinkron — timeout harus jauh lebih
+ * longgar daripada cek health, kalau tidak browser menyerah padahal
+ * server masih memproses job-nya. */
+var INTAKE_TIMEOUT_MS = 120000;
 var DEMO_FILE = "demo_results.json";
 
 var state = {
@@ -72,8 +77,8 @@ async function fetchTimeout(url, opts, timeoutMs) {
   }
 }
 
-async function apiJson(path, opts) {
-  var res = await fetchTimeout(apiUrl(path), opts, 15000);
+async function apiJson(path, opts, timeoutMs) {
+  var res = await fetchTimeout(apiUrl(path), opts, timeoutMs || 15000);
   var data = null;
   try { data = await res.json(); } catch (e) { /* abaikan body non-JSON */ }
   if (!res.ok) {
@@ -186,7 +191,7 @@ async function submitIntake() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: text, source: source }),
-    });
+    }, INTAKE_TIMEOUT_MS);
     state.lastJobId = job.job_id;
     showJob(job);
     statusEl.textContent = job.status === "done"
@@ -440,12 +445,12 @@ function showDemoJob(i) {
     " · ekstraksi: " + (j.extraction_source || "—") + " / klasifikasi: " + (j.classification_source || "—");
   var items = Array.isArray(j.items) ? j.items : [];
   $("demo-job-items").innerHTML = items.length
-    ? "<h4>Item (" + items.length + ")</h4><table><thead><tr><th>Nama</th><th>Qty</th><th class=\"num\">Harga</th><th>Kategori</th><th class=\"num\">Subtotal</th></tr></thead><tbody>" +
+    ? "<h4>Item (" + items.length + ")</h4><div class=\"table-wrap\"><table><thead><tr><th>Nama</th><th>Qty</th><th class=\"num\">Harga</th><th>Kategori</th><th class=\"num\">Subtotal</th></tr></thead><tbody>" +
       items.map(function (it) {
         return "<tr><td>" + esc(it.name) + "</td><td>" + esc(it.qty) + "</td><td class=\"num\">" +
           fmtRp(it.unit_price) + "</td><td>" + esc(it.category) + "</td><td class=\"num\">" +
           fmtRp(it.subtotal) + "</td></tr>";
-      }).join("") + "</tbody></table>"
+      }).join("") + "</tbody></table></div>"
     : "<p class=\"muted\">Tidak ada item.</p>";
   renderAuditTrail(j.audit_trail || {}, $("demo-job-audit"));
 }
